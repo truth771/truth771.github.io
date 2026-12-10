@@ -1,207 +1,130 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { alpha } from '@mui/material';
 import Box from '@mui/material/Box';
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import { motion } from "framer-motion";
-import Typed from 'typed.js';
+import Carousel from './PicSlideshow.tsx';
 
-import FacebookIcon from '@mui/icons-material/GitHub';
+import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
 
-function TypingName() {
-  // Create reference to store the DOM element containing the animation
-  const el = React.useRef(null);
+const images = [
+  { label: 'pic2', imgPath: '/pic2.jpg' },
+  { label: 'pic1', imgPath: '/pic1.jpg' },
+  { label: 'pic3', imgPath: '/pic3.jpg' },
+];
 
-  React.useEffect(() => {
-    const typed = new Typed(el.current, {
-      strings: ['Ruthesh Thavamani'],
-      typeSpeed: 65,
-      startDelay: 1100,
-      loop: false,
-    });
+const highlight = { color: '#e8bffb', fontWeight: 'bold' };
 
-    return () => {
-      // Destroy Typed instance during cleanup to stop animation
-      typed.destroy();
-    };
-  }, []);
-
-  return (
-    <Typography
-      variant="h1"
-      sx={{
-        display: 'flex',
-        flexDirection: 'row' ,
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        userSelect: 'none',
-        fontSize: '3.5rem',
-      }}
-    >
-      <span ref={el} />
-    </Typography>
-  );
-}
-
-
-export default function Hero() {
+function SocialLinks() {
   const [tooltipTitle, setTooltipTitle] = useState('Email');
-
-  const [borderColor, setBorderColor] = useState(alpha('#FFF', 0.2));
+  const [emailIconColor, setEmailIconColor] = useState('#B8BABC');
+  const [githubIconColor, setGithubIconColor] = useState('#B8BABC');
+  const [linkedinIconColor, setLinkedinIconColor] = useState('#B8BABC');
 
   const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText('truthesh@gmail.com');
       setTooltipTitle('Copied!');
-      setTimeout(() => setTooltipTitle('Email'), 2000); // Add this line
     } catch (err) {
       setTooltipTitle('Failed to copy!');
-      setTimeout(() => setTooltipTitle('Email'), 2000); // Add this line
     }
+    setTimeout(() => setTooltipTitle('Email'), 2000);
   };
 
-  const [emailIconColor, setEmailIconColor] = useState('#B8BABC');
-  const [githubIconColor, setGithubIconColor] = useState('#B8BABC');
-  const [linkedinIconColor, setLinkedinIconColor] = useState('#B8BABC');
+  return (
+    <Stack direction="row" spacing={1} useFlexGap sx={{ ml: -1 }}>
+      <Tooltip title={tooltipTitle}>
+        <IconButton
+          onClick={copyToClipboard}
+          aria-label="Email"
+          sx={{ color: emailIconColor, transition: 'color 0.4s ease' }}
+          onMouseEnter={() => setEmailIconColor('#e8bffb')}
+          onMouseLeave={() => setEmailIconColor('#B8BABC')}
+        >
+          <EmailIcon />
+        </IconButton>
+      </Tooltip>
 
+      <Tooltip title="GitHub">
+        <IconButton
+          component="a"
+          href="https://github.com/truth771"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          sx={{ color: githubIconColor, transition: 'color 0.4s ease' }}
+          onMouseEnter={() => setGithubIconColor('#e8bffb')}
+          onMouseLeave={() => setGithubIconColor('#B8BABC')}
+        >
+          <GitHubIcon />
+        </IconButton>
+      </Tooltip>
+
+      <Tooltip title="LinkedIn">
+        <IconButton
+          component="a"
+          href="https://www.linkedin.com/in/ruthesh-thavamani/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          sx={{ color: linkedinIconColor, transition: 'color 0.4s ease' }}
+          onMouseEnter={() => setLinkedinIconColor('#e8bffb')}
+          onMouseLeave={() => setLinkedinIconColor('#B8BABC')}
+        >
+          <LinkedInIcon />
+        </IconButton>
+      </Tooltip>
+    </Stack>
+  );
+}
+
+export default function Hero() {
   return (
     <Box
       id="hero"
-      sx={(theme) => ({
+      sx={{
         width: '100%',
-        height: '100vh',
-        backgroundImage: '#090E10',
-        backgroundSize: '100% 70%',
+        minHeight: '100vh',
         bgcolor: '#1E1F22',
-        backgroundRepeat: 'no-repeat',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'center',
-      })}
+        pt: { xs: 12, sm: 14 },
+        pb: { xs: 8, sm: 10 },
+      }}
     >
-        <Stack spacing={2} useFlexGap sx={{ width: { xs: '100%', sm: '70%' }}}>
-          <motion.div 
-            className="md:w-96"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {
-                scale: 0.8,
-                opacity: 0,
-              },
-              visible: {
-                scale: 1,
-                opacity: 1,
-                transition: {
-                  delay: 0.4,
-                },
-              },
-            }}
-          >
-            
-            <Box sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}>
-              <img
-                onMouseEnter={() => setBorderColor('#90CAF9')}
-                onMouseLeave={() => setBorderColor(alpha('#FFF', 0))}
-                style={{
-                  filter: borderColor === '#90CAF9' ? 'drop-shadow(0 0 10px #9169c1)' : 'none',
-                  transition: 'filter 0.5s ease',
-                }}
-                src={
-                  './emoji.png'
-                }
-                width='300'
-                alt='me'
-              />
+      <Container>
+        <Grid container spacing={4} alignItems="center">
+          <Grid item xs={12} md={8}>
+            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
+              <span style={highlight}>Hello!</span> I'm <span style={highlight}>Ruthesh</span>.
+            </Typography>
+            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
+              I'm pursuing a <span style={highlight}>Master's Degree in CSE</span> at the{' '}
+              <span style={highlight}>University of Michigan</span>, expecting to graduate in December 2027.
+              Some of the areas I'm interested in are <span style={highlight}>systems infra</span> and{' '}
+              <span style={highlight}>LLM agentic flows</span>.
+            </Typography>
+            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
+              Feel free to connect with me to discuss opportunities, collaborations, or shared interests in technology and innovation.
+            </Typography>
+            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 3 } }}>
+              In the meantime, check out the rest of my website<span style={highlight}>!</span>
+            </Typography>
+            <SocialLinks />
+          </Grid>
+          <Grid item xs={12} md={4}>
+            <Box sx={{ width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'right' } }}>
+              <Carousel images={images} width={260} captions={[]} scaleOnHover={1.1} tiltOnHover={true} glowOnHover={true} speed={5000} />
             </Box>
-          </motion.div>
-          
-          <motion.div 
-            className="md:w-96"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {
-                scale: 0.8,
-                opacity: 0,
-              },
-              visible: {
-                scale: 1,
-                opacity: 1,
-                transition: {
-                  delay: 0.9,
-                },
-              },
-            }}
-          >
-          <TypingName />
-            <Stack
-              direction="row"
-              justifyContent="center"
-              spacing={1}
-              useFlexGap
-              sx={{
-                color: 'text.secondary',
-              }}
-            >
-              <Tooltip title={tooltipTitle}>
-                <IconButton
-                  onClick={copyToClipboard}
-                  aria-label="Email"
-                  sx={{ alignSelf: 'center', color: emailIconColor, transition: "color 0.4s ease" }}
-                  onMouseEnter={() => setEmailIconColor("#e8bffb")}
-                  onMouseLeave={() => setEmailIconColor("#B8BABC")}
-                >
-                  <EmailIcon />
-                </IconButton>
-              </Tooltip>
-
-              <Tooltip title="GitHub">
-                <a 
-                  href="https://github.com/truth771" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  <IconButton
-                    aria-label="GitHub"
-                    sx={{ alignSelf: 'center', color: githubIconColor, transition: "color 0.4s ease" }}
-                    onMouseEnter={() => setGithubIconColor("#e8bffb")}
-                    onMouseLeave={() => setGithubIconColor("#B8BABC")}
-                  >
-                    <FacebookIcon />
-                  </IconButton>
-                </a>
-              </Tooltip>
-
-              <Tooltip title="LinkedIn">
-                <a 
-                  href="https://www.linkedin.com/in/ruthesh-thavamani/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  <IconButton
-                    aria-label="LinkedIn"
-                    sx={{ alignSelf: 'center', color: linkedinIconColor, transition: "color 0.4s ease" }}
-                    onMouseEnter={() => setLinkedinIconColor("#e8bffb")}
-                    onMouseLeave={() => setLinkedinIconColor("#B8BABC")}
-                  >
-                    <LinkedInIcon />
-                  </IconButton>
-                </a>
-              </Tooltip>
-            </Stack>
-          </motion.div>
-        </Stack>
+          </Grid>
+        </Grid>
+      </Container>
     </Box>
   );
 }

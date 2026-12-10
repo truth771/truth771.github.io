@@ -168,7 +168,7 @@ function AppAppBar({ mode }: AppAppBarProps) {
                 width: '200px'
               }}
             >
-              <UnderlinedText section="about" currSection={activeSection}> About </UnderlinedText>
+              <UnderlinedText section="home" currSection={activeSection}> About </UnderlinedText>
               
               <UnderlinedText section="experience" currSection={activeSection}> Experience </UnderlinedText>
               

@@ -7,7 +7,6 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import AppAppBar from './components/AppBar.tsx';
 import Hero from './components/Hero.tsx';
 import Experience from './components/Experience.tsx';
-import About from './components/About.tsx';
 import Projects from './components/Projects.tsx';
 import getLPTheme from './getLPTheme.tsx';
 
@@ -24,8 +23,6 @@ export default function App() {
        <section id="home"><Hero /></section>
       <Divider />
       <Box sx={{ bgcolor: 'background.default' }}>
-        <section id="about"><About /></section>
-        <Divider />
         <section id="experience"><Experience /></section>
         <Divider />
         <section id="projects"><Projects /></section>
