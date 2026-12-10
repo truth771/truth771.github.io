@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <!-- Centerlines, laid out on the same 400x400 canvas and letter box as rt.png (x 19-380, y 91-308).
+         T: crossbar centered on its stem.
+         R: no stem of its own; its short straight top starts just after the T crossbar (small gap), the bowl returns
+         to just short of the T stem (shared vertical, small gap), and the leg sweeps down in an
+         S-curve that ends flat. -->
+    <path id="tr" fill="none" stroke-linecap="round" stroke-linejoin="round"
+      d="M33 105 H213
+         M123 105 V294
+         M251 105 H318.5 A47.5 47.5 0 0 1 318.5 200 H161
+         M185 200 C234 201 259 223 275 253 S303 294 352 294"/>
+  </defs>
+  <!-- Solid rounded strokes like rt.png: a thin dark rim under a white fill -->
+  <use href="#tr" stroke="#4a4a4a" stroke-width="30"/>
+  <use href="#tr" stroke="#fff" stroke-width="28"/>
+</svg>
