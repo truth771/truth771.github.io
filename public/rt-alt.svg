@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-87 -31.5 370 370">
+  <defs>
+    <!-- Centerlines. R: top bar curving into the bowl, which returns to a short stub on the left (no stem).
+         The R's leg drops from the bowl and turns into the left half of the T's crossbar.
+         T: crossbar continues right; vertical stem hangs from it. -->
+    <path id="rt" fill="none" stroke-linecap="round" stroke-linejoin="round"
+      d="M0 0 H77 A47.5 47.5 0 0 1 77 95 H0
+         M56 95 C62 150 78 167 118 167 H196
+         M151 167 V307"/>
+  </defs>
+  <!-- Solid rounded strokes like rt.png: a thin dark rim under a white fill -->
+  <use href="#rt" stroke="#4a4a4a" stroke-width="30"/>
+  <use href="#rt" stroke="#fff" stroke-width="28"/>
+</svg>

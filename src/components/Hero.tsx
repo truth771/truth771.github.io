@@ -7,17 +7,10 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import Carousel from './PicSlideshow.tsx';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import EmailIcon from '@mui/icons-material/Email';
-
-const images = [
-  { label: 'pic2', imgPath: '/pic2.jpg' },
-  { label: 'pic1', imgPath: '/pic1.jpg' },
-  { label: 'pic3', imgPath: '/pic3.jpg' },
-];
 
 const highlight = { color: '#e8bffb', fontWeight: 'bold' };
 
@@ -102,26 +95,14 @@ export default function Hero() {
         <Grid container spacing={4} alignItems="center">
           <Grid item xs={12} md={8}>
             <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
-              <span style={highlight}>Hello!</span> I'm <span style={highlight}>Ruthesh</span>.
-            </Typography>
-            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
-              I'm pursuing a <span style={highlight}>Master's Degree in CSE</span> at the{' '}
-              <span style={highlight}>University of Michigan</span>, expecting to graduate in December 2027.
-              Some of the areas I'm interested in are <span style={highlight}>systems infra</span> and{' '}
-              <span style={highlight}>LLM agentic flows</span>.
-            </Typography>
-            <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 4 } }}>
-              Feel free to connect with me to discuss opportunities, collaborations, or shared interests in technology and innovation.
+              I'm <span style={highlight}>Ruthesh</span>, a CSE master's student at the{' '}
+              <span style={highlight}>University of Michigan</span> working on{' '}
+              <span style={highlight}>systems infrastructure</span> and <span style={highlight}>LLM agents</span>.
             </Typography>
             <Typography variant="h5" color="text.secondary" sx={{ mb: { xs: 2, sm: 3 } }}>
-              In the meantime, check out the rest of my website<span style={highlight}>!</span>
+              Previously at Amazon eero, The Trade Desk, and Order Lab.
             </Typography>
             <SocialLinks />
-          </Grid>
-          <Grid item xs={12} md={4}>
-            <Box sx={{ width: '100%', display: 'flex', justifyContent: { xs: 'center', md: 'right' } }}>
-              <Carousel images={images} width={260} captions={[]} scaleOnHover={1.1} tiltOnHover={true} glowOnHover={true} speed={5000} />
-            </Box>
           </Grid>
         </Grid>
       </Container>

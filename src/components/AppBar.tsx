@@ -158,7 +158,7 @@ function AppAppBar({ mode }: AppAppBarProps) {
                 alignItems: 'center',
               }}
             >
-              <GlowingImg section="hero" currSection={activeSection} alt="rtlogo" imgPath={'./rt.png'}/>
+              <GlowingImg section="hero" currSection={activeSection} alt="RT logo" imgPath={'./rt-alt.svg'}/>
             </Box>
             <Box
               sx={{
