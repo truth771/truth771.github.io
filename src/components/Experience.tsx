@@ -8,7 +8,7 @@ const items = [
     date: 'Summer 2026',
     description:
       'Built a DNS health checker in Go, a service that probes nameservers from eero nodes to surface latency and error stats for network triage. Exposed it both as a support-facing diagnostic tool and directly within the eero app, shipping in the v7.18.0 firmware update.',
-    logo: './eero.png'
+    logo: './amazon.png'
   },
   {
     title: 'Research Assistant @ Order Lab',
@@ -22,21 +22,21 @@ const items = [
     date: 'Summer 2025',
     description:
       'Built a distributed Scala/Spark ETL pipeline on AWS EMR processing ~6TB of weekly bidstream data, orchestrated via Airflow. An "edge agreement" validation algorithm revealed ~40% of high-frequency identifiers lacked ground-truth correlation, preventing bad data promotion.',
-    logo: './ttd.jpg'
+    logo: './ttd.png'
   },
   {
     title: 'SWE Intern @ Sorcea Labs',
     date: 'Winter 2025',
     description:
       'Architected a dual-stage RAG platform for skincare recommendations across a 7,000+ item catalog, using Claude to parse queries into scalar filters (price, ingredients) and a semantic-intent string embedded via Amazon Bedrock. Combined metadata pre-filtering with MongoDB Atlas Vector Search to keep hard constraints from getting diluted, resolving ~85% of open-ended queries.',
-    logo: './sorcealabs.jpeg'
+    logo: './sorcealabs.png'
   },
   {
     title: 'Undergraduate Research Assistant @ Ersal Research Group',
     date: 'Summer - Fall 2024',
     description:
       'Designed an algorithm to generate realistic terrains by simulating fractal Brownian surfaces as random Gaussian fields, using box-counting and epsilon-oscillation methods to estimate fractal dimensions. Validated realism through vehicle simulations in Blender.',
-    logo: './umMechE.png'
+    logo: './umich_eng.png'
   },
 ];
 

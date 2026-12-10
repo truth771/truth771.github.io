@@ -1,12 +1,6 @@
 import * as React from 'react';
 import { motion } from "framer-motion";
 
-const logoStyle = {
-  width: '40px',
-  height: 'auto',
-  cursor: 'pointer',
-};
-
 const scrollToSection = (sectionId: string) => {
   const sectionElement = document.getElementById(sectionId);
   const offset = 80;
@@ -33,26 +27,13 @@ function UnderlinedText ({section, currSection, children}){
   );
 }
 
+// The logo glows while you're at the top of the page (styles in index.css).
 function GlowingImg({imgPath, section, currSection, alt}){
-  const [glow, setGlow] = React.useState("");
-
-  React.useEffect(() => {
-    if (currSection === "home") {
-      setGlow("drop-shadow(0 0 2px #FFF) drop-shadow(0 0 7px #9169c1) drop-shadow(0 0 12px #9169c1)");
-    } else {
-      setGlow("");
-    }
-  }, [currSection]);
-
   return (
     <img
+      className={`app-bar__logo-img ${currSection === 'home' ? 'is-glowing' : ''}`}
       onClick={() => scrollToSection(section)}
       src={imgPath}
-      style={{
-        ...logoStyle,
-        filter: glow,
-        transition: 'filter 0.3s ease',
-      }} 
       alt={alt}
     />
   );
@@ -61,30 +42,40 @@ function GlowingImg({imgPath, section, currSection, alt}){
 function AppAppBar() {
   const [activeSection, setActiveSection] = React.useState<string>('home');
 
+  // The active section is the last one whose top has scrolled above a line 40% down
+  // the screen (or the last section once you hit the bottom of the page). Recomputed
+  // from scratch on every scroll, so it can't get stuck on a stale section.
   React.useEffect(() => {
-    const sections = document.querySelectorAll('section');
-    const options = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.4,
+    const sections = Array.from(document.querySelectorAll('section'));
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (sections.length === 0) return;
+      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let active = sections[0].id;
+      if (atBottom) {
+        active = sections[sections.length - 1].id;
+      } else {
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= line) active = section.id;
+        }
+      }
+      setActiveSection(active);
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, options);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
 
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
-
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     return () => {
-      sections.forEach((section) => {
-        observer.unobserve(section);
-      });
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -113,7 +104,6 @@ function AppAppBar() {
             <GlowingImg section="hero" currSection={activeSection} alt="RT logo" imgPath={'./rt-alt.svg'}/>
           </div>
           <div className="app-bar__links">
-            <UnderlinedText section="home" currSection={activeSection}> About </UnderlinedText>
             <UnderlinedText section="experience" currSection={activeSection}> Experience </UnderlinedText>
             <UnderlinedText section="projects" currSection={activeSection}> Projects </UnderlinedText>
           </div>

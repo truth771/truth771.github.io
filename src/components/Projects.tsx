@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Carousel from './PicSlideshow.tsx';
 import HoverPaper from './HoverPaper.tsx';
-import { Icon, IconButton } from './icons.tsx';
+import TextLinks from './TextLinks.tsx';
 
 const tiers = [
   {
@@ -19,12 +19,14 @@ const tiers = [
                 imgPath:
                   '/stochnews_intensity.png',
                 aspect: 1762 / 591,
+                invert: true, // white chart -> white lines on black
               },
               {
                 label: 'Ratio of number of reliable to unreliable sources over time',
                 imgPath:
                   '/stochnews_reliability.png',
                 aspect: 1930 / 729,
+                invert: true,
               },
             ]
   },
@@ -88,25 +90,14 @@ function ProjectCard({ tier }) {
         <p className="project-card__blurb">{tier.blurb}</p>
 
         {(tier.github || tier.devpost || tier.arxiv) && (
-          <div className="project-card__links">
-            {tier.github && (
-              <IconButton label="GitHub" href={tier.github}>
-                <Icon name="github" />
-              </IconButton>
-            )}
-
-            {tier.devpost && (
-              <IconButton label="Devpost" href={tier.devpost}>
-                <img draggable="false" className="project-card__link-logo" src="./devpost.png" alt="devpost logo" />
-              </IconButton>
-            )}
-
-            {tier.arxiv && (
-              <IconButton label="arXiv" href={tier.arxiv}>
-                <img draggable="false" className="project-card__link-logo project-card__link-logo--grey" src="./arxiv.png" alt="arxiv logo" />
-              </IconButton>
-            )}
-          </div>
+          <TextLinks
+            className="project-card__links"
+            links={[
+              tier.github && { label: 'github', href: tier.github },
+              tier.devpost && { label: 'devpost', href: tier.devpost },
+              tier.arxiv && { label: 'arxiv', href: tier.arxiv },
+            ].filter(Boolean)}
+          />
         )}
       </div>
     } />

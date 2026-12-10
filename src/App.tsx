@@ -3,8 +3,11 @@ import AppAppBar from './components/AppBar.tsx';
 import Hero from './components/Hero.tsx';
 import Experience from './components/Experience.tsx';
 import Projects from './components/Projects.tsx';
+import useScrollFade from './useScrollFade.ts';
 
 export default function App() {
+  useScrollFade();
+
   return (
     <>
       <AppAppBar />

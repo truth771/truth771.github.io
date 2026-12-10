@@ -1,39 +1,37 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Icon, IconButton } from './icons.tsx';
+import TextLinks from './TextLinks.tsx';
 
 function SocialLinks() {
-  const [tooltipTitle, setTooltipTitle] = useState('Email');
+  const [emailLabel, setEmailLabel] = useState('email');
 
   const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText('truthesh@gmail.com');
-      setTooltipTitle('Copied!');
+      setEmailLabel('copied!');
     } catch (err) {
-      setTooltipTitle('Failed to copy!');
+      setEmailLabel('copy failed');
     }
-    setTimeout(() => setTooltipTitle('Email'), 2000);
+    setTimeout(() => setEmailLabel('email'), 2000);
   };
 
   return (
-    <div className="social-links">
-      <IconButton label="Email" tooltip={tooltipTitle} onClick={copyToClipboard} className="icon-button--accent">
-        <Icon name="email" />
-      </IconButton>
-      <IconButton label="GitHub" href="https://github.com/truth771" className="icon-button--accent">
-        <Icon name="github" />
-      </IconButton>
-      <IconButton label="LinkedIn" href="https://www.linkedin.com/in/ruthesh-thavamani/" className="icon-button--accent">
-        <Icon name="linkedin" />
-      </IconButton>
-    </div>
+    <TextLinks
+      className="social-links"
+      links={[
+        { label: emailLabel, onClick: copyToClipboard },
+        { label: 'github', href: 'https://github.com/truth771' },
+        { label: 'linkedin', href: 'https://www.linkedin.com/in/ruthesh-thavamani/' },
+      ]}
+    />
   );
 }
 
 export default function Hero() {
   return (
     <div id="hero" className="hero">
-      <div className="container">
+      <div className="container hero__inner">
+        <div className="black-sun" aria-hidden="true" />
         <div className="hero__text">
           <p className="hero__paragraph">
             I'm <span className="highlight">Ruthesh</span>, a CSE master's student at the{' '}

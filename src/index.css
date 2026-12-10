@@ -1,12 +1,57 @@
 /* ---------- Base (replaces MUI's CssBaseline, dark mode) ---------- */
 
 :root {
-  /* The whole site's font. */
-  --site-font: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --accent: #e8bffb;
-  --icon: #B8BABC;
+  /* Fonts (self-hosted via @fontsource, imported in index.js). Fallbacks are close
+     look-alikes in case the font files ever fail to load. */
+  --site-font: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --heading-font: 'Titillium Web', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --heading-size: 1.6rem;
+  --heading-spacing: 0.2em;
+  --heading-transform: none;
+
+  --text-primary: #ededed;
+  --text-secondary: #8c8c8c;
+  --accent: #ffffff;
+  --icon: #8c8c8c;
+
+  /* Look settings (tuned with a temporary design panel on 2026-12-10) */
+  --glow: 1.2;            /* strength multiplier for every white glow */
+  --glow-size: 1.25;      /* radius multiplier for every white glow */
+  --bg-lightness: 0%;     /* 0% = pure black */
+  --bg: hsl(0 0% var(--bg-lightness));
+  --haze: 0.10;           /* white haze from the top of the hero */
+  --vignette: 0.5;        /* darkness at the screen edges */
+  --vignette-start: 55%;  /* where the vignette begins */
+  --scanlines: 0;         /* scanline opacity, 0 = off */
+  --grain-opacity: 0.09;
+  --grain-size: 220px;
+  --sun-display: block;
+  --sun-size: clamp(120px, 18vw, 235px);
+  --sun-ring: 0.36;       /* brightness of the sun's thin edge */
+  --sun-corona: 1.3;      /* corona strength multiplier */
+  --sun-corona-size: 1.1; /* corona radius multiplier */
+  --img-gray: 1;
+  --img-contrast: 1.5;
+  --img-brightness: 1.1;
+  --img-invert: 0;
+  --img-opacity: 1;       /* below 1 = images dimmed until hovered */
+  --card-bg: 0.02;
+  --card-border: 0;
+  --card-border-hover: 0.55;
+  --card-radius: 0;
+  --card-glow: 1;
+  --card-scale: 1.015;    /* hover grow; 1 = no grow (and no hover blur) */
+  --nav-bg: 0.55;
+  --nav-border: 0.05;
+  --nav-blur: 7px;
+  --nav-radius: 0;
+  --fade-duration: 0.5s;  /* how fast nav/logo glows fade in and out */
+
+  /* tight, bright halo: reads as harsh overexposure rather than mist */
+  --glow-text:
+    0 0 calc(2px * var(--glow-size)) rgba(255, 255, 255, calc(0.8 * var(--glow))),
+    0 0 calc(6px * var(--glow-size)) rgba(255, 255, 255, calc(0.45 * var(--glow))),
+    0 0 calc(14px * var(--glow-size)) rgba(255, 255, 255, calc(0.12 * var(--glow)));
 }
 
 html {
@@ -22,7 +67,7 @@ html {
 body {
   margin: 0;
   color: var(--text-primary);
-  background-color: #121212;
+  background-color: var(--bg);
   font-family: var(--site-font);
   font-weight: 400;
   font-size: 1rem;
@@ -48,7 +93,7 @@ html,body {
   margin: 0;
   flex-shrink: 0;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .container {
@@ -72,56 +117,38 @@ html,body {
   }
 }
 
-/* ---------- Icon buttons + tooltips ---------- */
+/* ---------- Text links ---------- */
 
-.icon-button {
-  position: relative;
-  display: inline-flex;
+.text-links {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  padding: 8px;
+  gap: 10px;
+}
+
+.text-link {
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--icon);
+  background: none;
+  color: var(--text-secondary);
+  text-transform: lowercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
   cursor: pointer;
-  text-decoration: none;
-  transition: color 0.4s ease, background-color 150ms ease;
+  transition: color 0.3s ease, text-shadow 0.3s ease, text-decoration-color 0.3s ease;
 }
 
-.icon-button:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+.text-link:hover,
+.text-link:focus-visible {
+  color: #ffffff;
+  text-shadow: var(--glow-text);
+  text-decoration-color: rgba(255, 255, 255, 0.9);
 }
 
-.icon-button--accent:hover {
-  color: var(--accent);
-}
-
-.icon-button[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-top: 6px;
-  padding: 4px 8px;
-  border-radius: 4px;
-  background-color: rgba(97, 97, 97, 0.92);
-  color: #fff;
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1.4em;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateX(-50%) scale(0.75);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 1500;
-}
-
-.icon-button[data-tooltip]:hover::after {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
+.text-links__sep {
+  color: rgba(255, 255, 255, 0.3);
 }
 
 /* ---------- Nav bar ---------- */
@@ -144,16 +171,13 @@ html,body {
   min-height: 56px;
   padding: 0 16px;
   overflow: hidden;
-  border-radius: 20px;
-  background-color: rgba(0, 0, 0, 0.33);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.3);
-  box-shadow:
-    0 8px 32px rgba(0,0,0,0.1),
-    inset 0 1px 0 rgba(255,255,255,0.5),
-    inset 0 -1px 0 rgba(255,255,255,0.1),
-    inset 0 0 2px 1px rgba(255,255,255,0.1);
+  border-radius: var(--nav-radius);
+  background-color: rgba(0, 0, 0, var(--nav-bg));
+  backdrop-filter: blur(var(--nav-blur));
+  -webkit-backdrop-filter: blur(var(--nav-blur));
+  border: 1px solid rgba(255, 255, 255, var(--nav-border));
+  box-shadow: 0 0 calc(24px * var(--glow-size)) rgba(255, 255, 255, calc(0.05 * var(--glow)));
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 @media (min-width: 600px) {
@@ -168,35 +192,56 @@ html,body {
   align-items: center;
 }
 
+/* The logo glows while you're at the top. On and off use the same three shadows
+   (only the opacity changes) so the glow fades smoothly. */
+.app-bar__logo-img {
+  width: 40px;
+  height: auto;
+  cursor: pointer;
+  filter:
+    drop-shadow(0 0 calc(2px * var(--glow-size)) rgba(255, 255, 255, 0))
+    drop-shadow(0 0 calc(8px * var(--glow-size)) rgba(255, 255, 255, 0))
+    drop-shadow(0 0 calc(18px * var(--glow-size)) rgba(255, 255, 255, 0));
+  transition: filter var(--fade-duration) ease;
+}
+
+.app-bar__logo-img.is-glowing {
+  filter:
+    drop-shadow(0 0 calc(2px * var(--glow-size)) rgba(255, 255, 255, calc(1 * var(--glow))))
+    drop-shadow(0 0 calc(8px * var(--glow-size)) rgba(255, 255, 255, calc(0.6 * var(--glow))))
+    drop-shadow(0 0 calc(18px * var(--glow-size)) rgba(255, 255, 255, calc(0.3 * var(--glow))));
+}
+
 .app-bar__links {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 200px;
+  gap: 32px;
 }
 
+/* Nav links: grey, and the link for the section on screen glows white like the logo,
+   fading in and out as you scroll. */
 .underline-text {
   font-size: 0.875rem;
-  color: #ffffff;
+  color: var(--text-secondary);
   position: relative;
   display: inline-block;
+  text-shadow:
+    0 0 calc(2px * var(--glow-size)) rgba(255, 255, 255, 0),
+    0 0 calc(8px * var(--glow-size)) rgba(255, 255, 255, 0),
+    0 0 calc(18px * var(--glow-size)) rgba(255, 255, 255, 0);
+  transition: color var(--fade-duration) ease, text-shadow var(--fade-duration) ease;
 }
 
-.underline-text::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(to right, #ffffff, #9169c1);
-  bottom: -5px;
-  left: 0;
-  transform-origin: left;
-  transition: transform 0.3s ease-out;
-  transform: scaleX(0)
+.underline-text:hover {
+  color: var(--text-primary);
 }
 
-.underline-text.active::after {
-  transform: scaleX(1)
+.underline-text.active {
+  color: #ffffff;
+  text-shadow:
+    0 0 calc(2px * var(--glow-size)) rgba(255, 255, 255, calc(0.8 * var(--glow))),
+    0 0 calc(8px * var(--glow-size)) rgba(255, 255, 255, calc(0.6 * var(--glow))),
+    0 0 calc(18px * var(--glow-size)) rgba(255, 255, 255, calc(0.3 * var(--glow)));
 }
 
 .text {
@@ -209,9 +254,13 @@ html,body {
 /* ---------- Hero / About ---------- */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   min-height: 100vh;
-  background-color: #1E1F22;
+  background-color: var(--bg);
+  /* overexposed haze from above, like infrared sunlight on a black sky */
+  background-image: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 255, 255, var(--haze)), transparent 70%);
   display: flex;
   align-items: center;
   padding-top: 96px;
@@ -225,10 +274,21 @@ html,body {
   }
 }
 
-@media (min-width: 900px) {
-  .hero__text {
-    width: 66.667%;
-  }
+/* Symmetric, monumental layout: the black sun hangs centered above the intro */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(48px, 9vh, 96px);
+  text-align: center;
+}
+
+.hero__text {
+  max-width: 760px;
+}
+
+.hero .social-links {
+  justify-content: center;
 }
 
 .hero__paragraph {
@@ -248,15 +308,19 @@ html,body {
   }
 }
 
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .highlight {
   color: var(--accent);
-  font-weight: bold;
+  font-weight: 600;
+  text-shadow: var(--glow-text);
 }
 
 .social-links {
-  display: flex;
-  gap: 8px;
-  margin-left: -8px;
+  font-size: 1.1rem;
 }
 
 /* ---------- Sections ---------- */
@@ -272,7 +336,7 @@ html,body {
 }
 
 .section--experience {
-  background-color: #1E1F22;
+  background-color: var(--bg);
 }
 
 .section__inner {
@@ -291,11 +355,16 @@ html,body {
 
 .section-title {
   margin: 0;
-  font-size: 2.125rem;
+  font-family: var(--heading-font);
+  font-size: var(--heading-size);
   font-weight: 400;
   line-height: 1.235;
-  letter-spacing: 0.00735em;
-  color: var(--text-primary);
+  letter-spacing: var(--heading-spacing);
+  text-transform: var(--heading-transform);
+  color: #ffffff;
+  text-shadow:
+    0 0 calc(8px * var(--glow-size)) rgba(255, 255, 255, calc(0.55 * var(--glow))),
+    0 0 calc(24px * var(--glow-size)) rgba(255, 255, 255, calc(0.25 * var(--glow)));
 }
 
 /* ---------- Glass card ---------- */
@@ -304,22 +373,19 @@ html,body {
   display: flex;
   flex-direction: column;
   padding: 16px;
-  border-radius: 20px;
+  border-radius: var(--card-radius);
   color: var(--text-primary);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.3);
-  box-shadow:
-    0 8px 32px rgba(0,0,0,0.1),
-    inset 0 1px 0 rgba(255,255,255,0.5),
-    inset 0 -1px 0 rgba(255,255,255,0.1),
-    inset 0 0 2px 1px rgba(255,255,255,0.1);
-  transition: border-color 0.23s ease, box-shadow 0.5s ease, transform 0.3s ease;
+  background: rgba(255, 255, 255, var(--card-bg));
+  border: 1px solid rgba(255, 255, 255, var(--card-border));
+  transition: border-color 0.3s ease, box-shadow 0.5s ease, transform 0.3s ease;
 }
 
 .hover-paper:hover {
-  transform: scale(1.015);
+  transform: scale(var(--card-scale));
+  border-color: rgba(255, 255, 255, var(--card-border-hover));
+  box-shadow:
+    0 0 calc(28px * var(--glow-size)) rgba(255, 255, 255, calc(0.12 * var(--glow) * var(--card-glow))),
+    inset 0 0 calc(14px * var(--glow-size)) rgba(255, 255, 255, calc(0.04 * var(--glow) * var(--card-glow)));
 }
 
 /* ---------- Experience ---------- */
@@ -357,6 +423,16 @@ html,body {
   border-radius: 8px;
 }
 
+/* Logos sit greyed out and light up when you hover their card.
+   ".experience-item img..." outranks the global image rule further down. */
+.experience-item img.experience-item__logo {
+  opacity: 0.4;
+}
+
+.hover-paper:hover .experience-item img.experience-item__logo {
+  opacity: 1;
+}
+
 .experience-item__body {
   display: flex;
   flex-direction: column;
@@ -367,8 +443,9 @@ html,body {
 
 .experience-item__title {
   margin: 0 0 0.35em;
+  font-family: var(--heading-font);
   font-size: 1.5rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.334;
 }
 
@@ -382,7 +459,7 @@ html,body {
 }
 
 .experience-item__date svg {
-  color: #b0b3b8;
+  color: var(--icon);
 }
 
 .experience-item__description {
@@ -435,8 +512,9 @@ html,body {
 
 .project-card__title {
   margin: 0;
+  font-family: var(--heading-font);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.6;
   letter-spacing: 0.0075em;
 }
@@ -457,24 +535,94 @@ html,body {
   margin: 0;
   padding: 8px 0;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.57;
   letter-spacing: 0.00714em;
   color: #eeeeee;
 }
 
 .project-card__links {
-  display: flex;
   justify-content: center;
-  gap: 8px;
+  padding-top: 8px;
+  font-size: 0.95rem;
 }
 
-.project-card__link-logo {
-  width: 24px;
-  height: auto;
-  cursor: pointer;
+/* ---------- Infrared monochrome look ---------- */
+
+/* Every image (except the nav logo) is greyscale and slightly high-contrast */
+img:not(.app-bar__logo-img) {
+  filter:
+    grayscale(var(--img-gray))
+    contrast(var(--img-contrast))
+    brightness(var(--img-brightness))
+    invert(var(--img-invert));
+  opacity: var(--img-opacity);
+  transition: opacity 0.4s ease, filter 0.4s ease;
 }
 
-.project-card__link-logo--grey {
-  filter: grayscale(1) brightness(1.6);
+img:not(.app-bar__logo-img):hover {
+  opacity: 1;
+}
+
+/* Charts are inverted (white background -> black, dark lines -> white), like an infrared negative */
+.project-card img.slide-img--inverted {
+  filter:
+    grayscale(var(--img-gray))
+    contrast(var(--img-contrast))
+    brightness(var(--img-brightness))
+    invert(1);
+}
+
+/* Vignette: darkens the screen edges */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, var(--scanlines)) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent var(--vignette-start), rgba(0, 0, 0, var(--vignette)) 100%);
+}
+
+/* Film grain over everything */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-size: var(--grain-size) var(--grain-size);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A black sun with a white corona, hanging in the hero */
+.black-sun {
+  position: relative;
+  flex-shrink: 0;
+  display: var(--sun-display);
+  width: var(--sun-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, var(--sun-ring)),
+    0 0 calc(40px * var(--sun-corona-size)) calc(6px * var(--sun-corona-size)) rgba(255, 255, 255, calc(0.28 * var(--sun-corona))),
+    0 0 calc(120px * var(--sun-corona-size)) calc(30px * var(--sun-corona-size)) rgba(255, 255, 255, calc(0.10 * var(--sun-corona)));
+  pointer-events: none;
+}
+
+
+/* Content fades in as it scrolls into view (classes added by useScrollFade in App.tsx) */
+.fade-in {
+  opacity: 0;
+  translate: 0 24px;
+  /* keeps the cards' own hover transitions alongside the fade */
+  transition: opacity 0.8s ease, translate 0.8s ease, border-color 0.3s ease, box-shadow 0.5s ease, transform 0.3s ease;
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  translate: none;
 }

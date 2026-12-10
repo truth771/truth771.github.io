@@ -46,12 +46,12 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
           boxSizing: 'content-box',
           height: activeHeight ? `${activeHeight}px` : '100%',
           display: 'flex',
-          borderRadius: '10px',
+          borderRadius: 0,
           width: width,
           flexDirection: 'column',
-          border: '1px solid rgba(255,255,255,0.3)',
-          boxShadow: borderColor === GLOW_BORDER ? '0 0 13px #9169c1' : 'none',
-          background: 'linear-gradient(rgba(3,51,99,0.2), rgba(2,31,59,0.2))',
+          border: '1px solid rgba(255,255,255,0.15)',
+          boxShadow: borderColor === GLOW_BORDER ? '0 0 calc(16px * var(--glow-size)) rgba(255,255,255,calc(0.35 * var(--glow)))' : 'none',
+          background: 'rgba(255,255,255,0.03)',
           transition: 'border-color 0.23s ease, box-shadow 0.5s ease, transform 0.3s ease, height 0.25s ease-in-out',
           overflow: 'hidden',
           transform: pause ? `scale(${scaleOnHover}) rotate(${degree}deg)` : 'none',
@@ -81,12 +81,13 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
               key={index}
               src={image.imgPath}
               alt={image.label}
+              className={image.invert ? 'slide-img--inverted' : undefined}
               style={{
                 width: `${100 / images.length}%`,
                 height: '100%',
                 objectFit: 'contain',
                 objectPosition: 'center',
-                borderRadius: '10px',
+                borderRadius: 0,
               }}
             />
           ))}
@@ -101,12 +102,10 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
               left: 0,
               width: '100%',
               boxSizing: 'border-box',
-              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              backgroundColor: 'rgba(0, 0, 0, 0.75)',
               color: 'rgba(255,255,255,0.8)',
               textAlign: 'center',
               padding: '8px',
-              borderBottomLeftRadius: '10px',
-              borderBottomRightRadius: '10px',
               fontSize: '0.7rem',
               opacity: pause ? 1 : 0,
               transition: 'opacity 0.25s cubic-bezier(.4,0,.2,1)',
