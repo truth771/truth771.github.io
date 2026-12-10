@@ -1,11 +1,6 @@
 import * as React from 'react';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 import HoverPaper from './HoverPaper.tsx';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import { Icon } from './icons.tsx';
 
 const items = [
   {
@@ -47,71 +42,27 @@ const items = [
 
 export default function Experience() {
   return (
-    <Box
-      id="experience"
-      sx={{
-        pt: { xs: 4, sm: 12 },
-        pb: { xs: 8, sm: 16 },
-        color: 'white',
-        bgcolor: '#1E1F22',
-      }}
-    >
-      <Container
-        sx={{
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: { xs: 3, sm: 6 },
-        }}
-      >
-        <Typography component="h2" variant="h4">
-          Experience
-        </Typography>
-        <Grid container spacing={2.5}>
+    <div id="experience" className="section section--experience">
+      <div className="container section__inner">
+        <h2 className="section-title">Experience</h2>
+        <div className="experience-grid">
           {items.map((item, index) => (
-            <Grid item xs={12} sm={6} md={12} key={index}>
-              <HoverPaper props={
-                <Stack
-                direction="row"
-                color="inherit"
-                spacing={1}
-                alignItems="center"
-                useFlexGap
-                sx={{
-                }}> 
-                  <img src={item.logo} alt={item.title} style={{width: 'auto', height: '110px', objectFit: 'contain', borderRadius: '8px'}} />
-                  <Stack
-                  direction="column"
-                  color="inherit"
-                  spacing={1}
-                  useFlexGap
-                  sx={{
-                    p: 3,
-                    height: '100%',
-                  }}
-                >
-                  <Typography fontWeight="medium" variant="h5" gutterBottom >
-                    {item.title}
-                  </Typography>
-                  <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1, mt: -2}}>
-                    <CalendarTodayIcon sx={{ fontSize: 18, color: '#b0b3b8' }} />
-                    <Typography variant="subtitle1">
-                      {item.date}
-                    </Typography>
-                  </Stack>
-                  
-                  <Typography variant="body1" color="text.secondary">
-                    {item.description}
-                  </Typography>
-                </Stack>
-              </Stack>
-              }>
-              </HoverPaper>
-            </Grid>
+            <HoverPaper key={index} props={
+              <div className="experience-item">
+                <img className="experience-item__logo" src={item.logo} alt={item.title} />
+                <div className="experience-item__body">
+                  <h3 className="experience-item__title">{item.title}</h3>
+                  <div className="experience-item__date">
+                    <Icon name="calendar" size={18} />
+                    <span>{item.date}</span>
+                  </div>
+                  <p className="experience-item__description">{item.description}</p>
+                </div>
+              </div>
+            } />
           ))}
-        </Grid>
-      </Container>
-    </Box> 
+        </div>
+      </div>
+    </div>
   );
 }

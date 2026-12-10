@@ -1,8 +1,4 @@
 import * as React from 'react';
-import { PaletteMode } from '@mui/material';
-import Box from '@mui/material/Box';
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
 import { motion } from "framer-motion";
 
 const logoStyle = {
@@ -10,10 +6,6 @@ const logoStyle = {
   height: 'auto',
   cursor: 'pointer',
 };
-
-interface AppAppBarProps {
-  mode: PaletteMode;
-}
 
 const scrollToSection = (sectionId: string) => {
   const sectionElement = document.getElementById(sectionId);
@@ -66,7 +58,7 @@ function GlowingImg({imgPath, section, currSection, alt}){
   );
 }
 
-function AppAppBar({ mode }: AppAppBarProps) {
+function AppAppBar() {
   const [activeSection, setActiveSection] = React.useState<string>('home');
 
   React.useEffect(() => {
@@ -115,67 +107,18 @@ function AppAppBar({ mode }: AppAppBarProps) {
         },
       }}
     >
-      <AppBar
-        position="fixed"
-        sx={{
-          boxShadow: 0,
-          bgcolor: 'transparent',
-          backgroundImage: 'none',
-          mt: 2,
-          width: '95vw',   // 90vw width
-          mx: 'auto',      // Center horizontally
-          left: 0,
-          right: 0,
-        }}
-      >
-          <Toolbar
-          variant="regular"
-          sx={(theme) => ({
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexShrink: 0,
-            borderRadius: '20px',
-            bgcolor:
-              theme.palette.mode === 'light'
-                ? 'rgba(255, 255, 255, 0.33)'
-                : 'rgba(0, 0, 0, 0.33)',
-            backdropFilter: 'blur(8px)',
-            border: '1px solid rgba(255,255,255,0.3)',
-            boxShadow: `
-              0 8px 32px rgba(0,0,0,0.1),
-              inset 0 1px 0 rgba(255,255,255,0.5),
-              inset 0 -1px 0 rgba(255,255,255,0.1),
-              inset 0 0 2px 1px rgba(255,255,255,0.1)
-            `,
-            position: 'relative',
-            overflow: 'hidden',
-          })}
-          >
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-              }}
-            >
-              <GlowingImg section="hero" currSection={activeSection} alt="RT logo" imgPath={'./rt-alt.svg'}/>
-            </Box>
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                width: '200px'
-              }}
-            >
-              <UnderlinedText section="home" currSection={activeSection}> About </UnderlinedText>
-              
-              <UnderlinedText section="experience" currSection={activeSection}> Experience </UnderlinedText>
-              
-              <UnderlinedText section="projects" currSection={activeSection}> Projects </UnderlinedText>              
-            </Box>
-          </Toolbar>
-      </AppBar>
+      <header className="app-bar">
+        <nav className="app-bar__toolbar">
+          <div className="app-bar__logo">
+            <GlowingImg section="hero" currSection={activeSection} alt="RT logo" imgPath={'./rt-alt.svg'}/>
+          </div>
+          <div className="app-bar__links">
+            <UnderlinedText section="home" currSection={activeSection}> About </UnderlinedText>
+            <UnderlinedText section="experience" currSection={activeSection}> Experience </UnderlinedText>
+            <UnderlinedText section="projects" currSection={activeSection}> Projects </UnderlinedText>
+          </div>
+        </nav>
+      </header>
     </motion.div>
   )
 }

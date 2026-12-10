@@ -1,12 +1,13 @@
 import * as React from 'react';
 import { useState, useEffect } from 'react';
-import { alpha } from '@mui/material';
-import Box from '@mui/material/Box';
+
+const IDLE_BORDER = 'rgba(255,255,255,0.2)';
+const GLOW_BORDER = '#90CAF9';
 
 export default function PicSlideshow({ images, width, height, captions, scaleOnHover, tiltOnHover, glowOnHover, speed }) {
   const [activeStep, setActiveStep] = useState(0);
   const [pause, setPause] = useState(false);
-  const [borderColor, setBorderColor] = useState(alpha('#FFF', 0.2));
+  const [borderColor, setBorderColor] = useState(IDLE_BORDER);
   const [degree, setDegree] = useState(0);
   const maxSteps = images.length;
 
@@ -30,8 +31,8 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
   const activeHeight = hasAspect ? slideHeights[activeStep] : height;
 
   return (
-    <Box
-      sx={{
+    <div
+      style={{
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -39,8 +40,8 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
         height: reservedHeight ? `${reservedHeight}px` : '100%',
       }}
     >
-      <Box
-        sx={{
+      <div
+        style={{
           position: 'relative',
           boxSizing: 'content-box',
           height: activeHeight ? `${activeHeight}px` : '100%',
@@ -48,29 +49,26 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
           borderRadius: '10px',
           width: width,
           flexDirection: 'column',
-          borderColor: borderColor,
           border: '1px solid rgba(255,255,255,0.3)',
-          boxShadow: borderColor === '#90CAF9' ? '0 0 13px #9169c1' : 'none',
-          background: `linear-gradient(${alpha('#033363', 0.2)}, ${alpha('#021F3B', 0.2)})`,
+          boxShadow: borderColor === GLOW_BORDER ? '0 0 13px #9169c1' : 'none',
+          background: 'linear-gradient(rgba(3,51,99,0.2), rgba(2,31,59,0.2))',
           transition: 'border-color 0.23s ease, box-shadow 0.5s ease, transform 0.3s ease, height 0.25s ease-in-out',
           overflow: 'hidden',
-          '&:hover': {
-            transform: `scale(${scaleOnHover}) rotate(${degree}deg)`,
-          },
+          transform: pause ? `scale(${scaleOnHover}) rotate(${degree}deg)` : 'none',
         }}
         onMouseEnter={() => {
-          if (glowOnHover) setBorderColor('#90CAF9');
+          if (glowOnHover) setBorderColor(GLOW_BORDER);
           if (tiltOnHover) setDegree(Math.random() * 7 - 3.5);
           setPause(true);
         }}
         onMouseLeave={() => {
-          setBorderColor(alpha('#FFF', 0.2));
+          setBorderColor(IDLE_BORDER);
           setDegree(0);
           setPause(false);
         }}
       >
-        <Box
-          sx={{
+        <div
+          style={{
             display: 'flex',
             height: '100%',
             width: `${images.length * 100}%`,
@@ -79,12 +77,11 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
           }}
         >
           {images.map((image, index) => (
-            <Box
+            <img
               key={index}
-              component="img"
               src={image.imgPath}
               alt={image.label}
-              sx={{
+              style={{
                 width: `${100 / images.length}%`,
                 height: '100%',
                 objectFit: 'contain',
@@ -93,16 +90,17 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
               }}
             />
           ))}
-        </Box>
+        </div>
 
         {/* Captions */}
         {captions[activeStep] && (
-          <Box
-            sx={{
+          <div
+            style={{
               position: 'absolute',
               bottom: 0,
               left: 0,
               width: '100%',
+              boxSizing: 'border-box',
               backgroundColor: 'rgba(0, 0, 0, 0.5)',
               color: 'rgba(255,255,255,0.8)',
               textAlign: 'center',
@@ -115,9 +113,9 @@ export default function PicSlideshow({ images, width, height, captions, scaleOnH
             }}
           >
             {captions[activeStep]}
-          </Box>
+          </div>
         )}
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 }

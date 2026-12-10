@@ -1,29 +1,7 @@
 import * as React from 'react';
-
-import Box from '@mui/material/Box';
-import CardContent from '@mui/material/CardContent';
-import Container from '@mui/material/Container';
-import Divider from '@mui/material/Divider';
-
-import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
 import Carousel from './PicSlideshow.tsx';
 import HoverPaper from './HoverPaper.tsx';
-
-import GithubIcon from '@mui/icons-material/GitHub';
-
-const logoStyle = {
-  width: '24px',
-  height: 'auto',
-  cursor: 'pointer',
-};
-
-const greyedLogoStyle = {
-  ...logoStyle,
-  filter: 'grayscale(1) brightness(1.6)',
-};
+import { Icon, IconButton } from './icons.tsx';
 
 const tiers = [
   {
@@ -96,119 +74,42 @@ const tiers = [
 function ProjectCard({ tier }) {
   return (
     <HoverPaper props={
-      <CardContent>
-        <Typography variant="h6">
-          {tier.title}
-        </Typography>
+      <div className="project-card">
+        <h3 className="project-card__title">{tier.title}</h3>
 
-        <Divider
-          sx={{
-            my: 2,
-            opacity: 0.2,
-            borderColor: 'grey.500',
-          }}
-        />
+        <hr className="project-card__divider" />
 
         {tier.images && tier.images.length > 0 && (
-          <Box sx={{
-            display: 'flex',
-            justifyContent: 'center'
-          }}>
+          <div className="project-card__images">
             <Carousel images={tier.images} width={450} captions={tier.images.map((image) => image.label)} scaleOnHover={1.02} tiltOnHover={false} glowOnHover={false} speed={4000} />
-          </Box>
+          </div>
         )}
 
-          <Box
-            sx={{
-              py: 1,
-              display: 'flex',
-              gap: 1.5,
-              alignItems: 'center',
-            }}
-          >
+        <p className="project-card__blurb">{tier.blurb}</p>
 
-        <Typography
-          component="text"
-          variant="subtitle2"
-          sx={{
-            color: 'grey.200',
-          }}
-        >
-          {tier.blurb}
-        </Typography>
+        {(tier.github || tier.devpost || tier.arxiv) && (
+          <div className="project-card__links">
+            {tier.github && (
+              <IconButton label="GitHub" href={tier.github}>
+                <Icon name="github" />
+              </IconButton>
+            )}
 
-          </Box>
-          {(tier.github || tier.devpost || tier.arxiv) && (
-            <Stack
-                direction="row"
-                justifyContent="center"
-                spacing={1}
-                useFlexGap
-                sx={{
-                  color: 'text.secondary',
-                }}>
+            {tier.devpost && (
+              <IconButton label="Devpost" href={tier.devpost}>
+                <img draggable="false" className="project-card__link-logo" src="./devpost.png" alt="devpost logo" />
+              </IconButton>
+            )}
 
-                {tier.github && (
-                  <Tooltip title="GitHub" slotProps={{ popper: { modifiers: [ { name: 'offset', options: { offset: [0, -10], }, }, ], }, }} >
-                    <a
-                      href={tier.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <IconButton
-                        aria-label="GitHub"
-                        sx={{ alignSelf: 'center', color: "#B8BABC" }}
-                      >
-                        <GithubIcon />
-                      </IconButton>
-                    </a>
-                  </Tooltip>
-                )}
-
-                {tier.devpost && (
-                  <Tooltip title="Devpost" slotProps={{ popper: { modifiers: [ { name: 'offset', options: { offset: [0, -10], }, }, ], }, }} >
-                    <a
-                      href={tier.devpost}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <IconButton aria-label="Devpost"
-                                  sx={{ alignSelf: 'center'
-                                  }}>
-                      <img
-                        draggable='false'
-                        style={logoStyle}
-                        src={ './devpost.png' }
-                        alt="devpost logo"
-                      /> </IconButton>
-                    </a>
-                  </Tooltip>
-                )}
-
-                {tier.arxiv && (
-                  <Tooltip title="arXiv" slotProps={{ popper: { modifiers: [ { name: 'offset', options: { offset: [0, -10], }, }, ], }, }} >
-                    <a
-                      href={tier.arxiv}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <IconButton aria-label="arXiv"
-                                  sx={{ alignSelf: 'center'
-                                  }}>
-                      <img
-                        draggable='false'
-                        style={greyedLogoStyle}
-                        src={ './arxiv.png' }
-                        alt="arxiv logo"
-                      /> </IconButton>
-                    </a>
-                  </Tooltip>
-                )}
-              </Stack>
-          )}
-      </CardContent>
-    }>
-    </HoverPaper>
+            {tier.arxiv && (
+              <IconButton label="arXiv" href={tier.arxiv}>
+                <img draggable="false" className="project-card__link-logo project-card__link-logo--grey" src="./arxiv.png" alt="arxiv logo" />
+              </IconButton>
+            )}
+          </div>
+        )}
+      </div>
+    } />
   );
 }
 
@@ -218,64 +119,22 @@ export default function Projects() {
   const rightColumn = [byTitle('Stochastics of News Article Propagation'), byTitle('Pedagora')];
 
   return (
-    <Box // for the gradient
-      sx={(theme) => ({
-      backgroundImage: '#02294F',
-      backgroundSize: '100% 35%',
-      backgroundRepeat: 'no-repeat',
-      backgroundPosition: 'bottom',
-      // bgcolor: '#232428',
-    })}>
+    <div className="section">
+      <div className="container section__inner">
+        <div className="projects-heading">
+          <h2 className="section-title">Projects</h2>
+        </div>
 
-    <Container
-      id="projects"
-      sx={(theme) => ({
-        pt: { xs: 4, sm: 12 },
-        pb: { xs: 8, sm: 16 },
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: { xs: 3, sm: 6 },
-      })}
-    >
-
-      <Box
-        sx={{
-          width: { sm: '100%', md: '60%' },
-          textAlign: { sm: 'left', md: 'center' },
-        }}
-      >
-        <Typography component="h2" variant="h4" color="text.primary">
-          Projects
-        </Typography>
-      </Box>
-
-      <Box
-        sx={{
-          width: '100%',
-          display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
-          gap: '56px',
-        }}
-      >
-        {[leftColumn, rightColumn].map((column, columnIndex) => (
-          <Box
-            key={columnIndex}
-            sx={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '56px',
-            }}
-          >
-            {column.map((tier) => (
-              <ProjectCard key={tier.title} tier={tier} />
-            ))}
-          </Box>
-        ))}
-      </Box>
-    </Container>
-    </Box>
+        <div className="projects-columns">
+          {[leftColumn, rightColumn].map((column, columnIndex) => (
+            <div key={columnIndex} className="projects-column">
+              {column.map((tier) => (
+                <ProjectCard key={tier.title} tier={tier} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
