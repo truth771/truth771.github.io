@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { motion } from "framer-motion";
 
 const scrollToSection = (sectionId: string) => {
   const sectionElement = document.getElementById(sectionId);
@@ -80,24 +79,6 @@ function AppAppBar() {
   }, []);
 
   return (
-    <motion.div 
-      className="md:w-96"
-      initial="hidden"
-      animate="visible"
-      variants={{
-        hidden: {
-          scale: 0.8,
-          opacity: 0,
-        },
-        visible: {
-          scale: 1,
-          opacity: 1,
-          transition: {
-            delay: 0.9,
-          },
-        },
-      }}
-    >
       <header className="app-bar">
         <nav className="app-bar__toolbar">
           <div className="app-bar__logo">
@@ -109,7 +90,6 @@ function AppAppBar() {
           </div>
         </nav>
       </header>
-    </motion.div>
   )
 }
 

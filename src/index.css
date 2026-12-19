@@ -155,12 +155,19 @@ html,body {
 
 .app-bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 16px;
+  /* inset from the window edges (2.5% each side) instead of a fixed 95vw width,
+     so the bar can never be wider than the page and cause a sideways scrollbar */
+  left: 2.5%;
+  right: 2.5%;
   z-index: 1100;
-  width: 95vw;
-  margin: 16px auto 0;
+  /* a quiet fade-in on load (no scaling, so nothing pops or overflows) */
+  animation: app-bar-fade-in 0.8s ease 0.2s both;
+}
+
+@keyframes app-bar-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 .app-bar__toolbar {
