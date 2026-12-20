@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.7a008a3f.css",
-    "main.js": "/static/js/main.9fc4703f.js",
+    "main.css": "/static/css/main.4af91200.css",
+    "main.js": "/static/js/main.5963f10d.js",
     "static/js/453.aac68abc.chunk.js": "/static/js/453.aac68abc.chunk.js",
     "static/media/ibm-plex-serif-latin-600-normal.woff2": "/static/media/ibm-plex-serif-latin-600-normal.2ed576dab2010787b1f6.woff2",
     "static/media/ibm-plex-serif-latin-700-normal.woff2": "/static/media/ibm-plex-serif-latin-700-normal.a98cb8f998e53efde020.woff2",
@@ -42,12 +42,12 @@
     "static/media/ibm-plex-serif-vietnamese-400-normal.woff2": "/static/media/ibm-plex-serif-vietnamese-400-normal.9a3a5a7692c75ea55de8.woff2",
     "static/media/ibm-plex-serif-vietnamese-400-normal.woff": "/static/media/ibm-plex-serif-vietnamese-400-normal.be548db8fdd900ef116e.woff",
     "index.html": "/index.html",
-    "main.7a008a3f.css.map": "/static/css/main.7a008a3f.css.map",
-    "main.9fc4703f.js.map": "/static/js/main.9fc4703f.js.map",
+    "main.4af91200.css.map": "/static/css/main.4af91200.css.map",
+    "main.5963f10d.js.map": "/static/js/main.5963f10d.js.map",
     "453.aac68abc.chunk.js.map": "/static/js/453.aac68abc.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.7a008a3f.css",
-    "static/js/main.9fc4703f.js"
+    "static/css/main.4af91200.css",
+    "static/js/main.5963f10d.js"
   ]
 }
