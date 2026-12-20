@@ -1,75 +1,37 @@
 import * as React from 'react';
-import Carousel from './PicSlideshow.tsx';
 import HoverPaper from './HoverPaper.tsx';
 import TextLinks from './TextLinks.tsx';
 
 const tiers = [
   {
+    title: 'Speculative Routing for Agentic LLM Serving',
+    github: 'https://github.com/truth771/cse585-speculative-kv-routing',
+    blurb: 'A vLLM proxy that routes each agent tool call\'s output to prefill or decode GPUs based on its token length. Pre-staging the KV cache during tool waits cut first-token latency by 52% in an A100 microbenchmark and sped up staged tool results by 42-124 ms at the median in Copilot replays.',
+  },
+  {
     title: 'OS Thread Library',
-    blurb: 'A class project building both a kernel-level and user-level threading library in C++. Implemented custom thread creation, preemptive scheduling, and monitor-style synchronization (mutexes + condition variables), plus IPI handling for multiprocessor systems. Eliminated use-after-free and stack-corruption races with a smart pointer ownership model guaranteeing no context resumes on freed memory.',
-    images: []
+    blurb: 'Kernel-level and user-level threading libraries in C++, with preemptive scheduling, mutexes, condition variables and multiprocessor support. A smart pointer ownership model eliminates use-after-free and stack-corruption races. Built with no AI.',
   },
   {
     title: 'Stochastics of News Article Propagation',
     arxiv: 'https://arxiv.org/abs/2608.21472',
-    blurb: 'A paper that models news cascades as dual stochastic processes: article volume over time and the mix of reliable vs. unreliable sources. Using the 2017 Las Vegas shooting and Hurricane Harvey as case studies, found that a hybrid Inhomogeneous-Poisson + Hawkes process best captures the initial surge of articles, followed by the self-reinforcing dynamics of article volume, with source reliability following a Markovian structure. Check it out below!',
-    images: [
-              {
-                label: 'Hybrid IHP + Hawkes fit vs. observed article volume',
-                imgPath:
-                  '/stochnews_intensity.png',
-                aspect: 1762 / 591,
-                invert: true, // white chart -> white lines on black
-              },
-              {
-                label: 'Ratio of number of reliable to unreliable sources over time',
-                imgPath:
-                  '/stochnews_reliability.png',
-                aspect: 1930 / 729,
-                invert: true,
-              },
-            ]
+    blurb: 'A paper modeling how news spreads, using the 2017 Las Vegas shooting and Hurricane Harvey as case studies. Found that a hybrid inhomogeneous Poisson and Hawkes process best captures the initial surge and the self-reinforcing behavior that follows, while source reliability follows a Markovian structure.',
+    image: {
+      src: '/stochnews_intensity.png',
+      alt: 'Hybrid IHP + Hawkes fit vs. observed article volume', // also the hover caption
+      invert: true, // white chart -> white lines on black
+    },
   },
   {
-    title: 'Noteworthy.ai',
-    github: 'https://github.com/AksheetDUTTA123/noteworthy',
-    devpost: 'https://devpost.com/software/noteworthy-ai',
-    blurb: 'Many college classes require you to make a cheat sheet for your exams, so this web app takes your notes and makes a 2-page cheat sheet that can be downloaded as a PDF or a LaTeX file. Made at the Google x MHacks hackathon.',
-    images: [
-              {
-                label: 'Homepage',
-                imgPath:
-                  '/note1.png',
-              },
-              {
-                label: 'Generate cheat sheet',
-                imgPath:
-                  '/note2.png',
-              },
-            ]
+    title: 'Deep Learning for Momentum Trading',
+    github: 'https://github.com/truth771/f24-qcf-deep-learning',
+    blurb: 'An LSTM-based trading framework in PyTorch that captures cross-asset momentum and fast-reversion dynamics. Improved the Sharpe ratio by 33% over classical time-series momentum baselines in a 30-year out-of-sample backtest.',
   },
   {
     title: 'Pedagora',
     github: 'https://github.com/truth771/Mhacks16-Project',
     devpost: 'https://devpost.com/software/pedagora',
-    blurb: 'Pedagora is a web app that takes in a video of you answering an interview question to give personalized feedback about your response\'s quality, eye contact, and emotional state. This won the Most Innovative Use of Data award at MHacks 16.',
-    images: [
-              {
-                label: 'Homepage where you upload a video',
-                imgPath:
-                  '/pedagora1.png',
-              },
-              {
-                label: 'Feedback on the quality of response',
-                imgPath:
-                  '/pedagora2.png',
-              },
-              {
-                label: 'Feedback on your emotional state as well',
-                imgPath:
-                  '/pedagora3.png',
-              },
-            ]
+    blurb: 'Winner of Most Innovative Use of Data at MHacks 16. A web app that analyzes a video of your interview answer and gives feedback on response quality, eye contact and emotional state.',
   },
 ];
 
@@ -81,9 +43,10 @@ function ProjectCard({ tier }) {
 
         <hr className="project-card__divider" />
 
-        {tier.images && tier.images.length > 0 && (
-          <div className="project-card__images">
-            <Carousel images={tier.images} width={450} captions={tier.images.map((image) => image.label)} scaleOnHover={1.02} tiltOnHover={false} glowOnHover={false} speed={4000} />
+        {tier.image && (
+          <div className="project-card__image">
+            <img src={tier.image.src} alt={tier.image.alt} className={tier.image.invert ? 'img--inverted' : undefined} />
+            <div className="project-card__caption" aria-hidden="true">{tier.image.alt}</div>
           </div>
         )}
 
@@ -106,7 +69,7 @@ function ProjectCard({ tier }) {
 
 export default function Projects() {
   const byTitle = (title) => tiers.find((tier) => tier.title === title);
-  const leftColumn = [byTitle('OS Thread Library'), byTitle('Noteworthy.ai')];
+  const leftColumn = [byTitle('Speculative Routing for Agentic LLM Serving'), byTitle('OS Thread Library'), byTitle('Deep Learning for Momentum Trading')];
   const rightColumn = [byTitle('Stochastics of News Article Propagation'), byTitle('Pedagora')];
 
   return (

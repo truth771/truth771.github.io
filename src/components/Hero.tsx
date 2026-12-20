@@ -34,7 +34,7 @@ export default function Hero() {
         <div className="black-sun" aria-hidden="true" />
         <div className="hero__text">
           <p className="hero__paragraph">
-            I'm <span className="highlight">Ruthesh</span>, a CSE master's student at the{' '}
+            I'm <span className="highlight">Ruthesh Thavamani</span>, a CSE master's student at the{' '}
             <span className="highlight">University of Michigan</span> working on{' '}
             <span className="highlight">systems infrastructure</span> and <span className="highlight">LLM agents</span>.
           </p>

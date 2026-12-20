@@ -533,9 +533,40 @@ html,body {
   opacity: 0.2;
 }
 
-.project-card__images {
-  display: flex;
-  justify-content: center;
+.project-card__image {
+  position: relative;
+  max-width: 450px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.project-card__image:hover {
+  transform: scale(1.02);
+}
+
+.project-card__image img {
+  display: block;
+  width: 100%;
+}
+
+.project-card__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.7rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.project-card__image:hover .project-card__caption {
+  opacity: 1;
 }
 
 .project-card__blurb {
@@ -572,7 +603,7 @@ img:not(.app-bar__logo-img):hover {
 }
 
 /* Charts are inverted (white background -> black, dark lines -> white), like an infrared negative */
-.project-card img.slide-img--inverted {
+.project-card img.img--inverted {
   filter:
     grayscale(var(--img-gray))
     contrast(var(--img-contrast))
